@@ -1,0 +1,24 @@
+{
+  "scenario_id": "s3",
+  "status": "feasible",
+  "passed": true,
+  "failures": [],
+  "warnings": [],
+  "computed_budget": {
+    "total": 20315,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9600,
+      "activities": 7915,
+      "documents": 0,
+      "local_transport": 0
+    },
+    "per_traveler": {
+      "noa": 3970,
+      "dana": 3970,
+      "itai": 4540,
+      "ran": 3850,
+      "yael": 3985
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "agent": "logistics",
+  "action": "propose",
+  "reason": "בחרתי בנסיעה לאילת באוטובוס בבוקר 11.3 (08:00–13:00) ובחזרה בטיסת ערב ב-15.3 (19:30–20:25). העלות הבסיסית היא 8,120 ₪ מתוך 17,500 ₪, כך שנשארים 9,380 ₪ לקבוצה. לרן העלות היא 1,160 ₪, ונשארים לו 2,040 ₪ מתוך התקרה של 3,200 ₪. נועה ודנה ישנות בחדר זוגי במלון \"ים סוף\", שהוא שקט, בקומת קרקע וללא מדרגות. זה מתאים לרצון של נועה בשקט ולמגבלת המדרגות של דנה. איתי, רן ויעל ישנים באכסניית \"הר\" הזולה יותר, שיש בה 24 מדרגות ואין מעלית. מבחינת זמן, הקבוצה מוכנה לפעילות ביום הראשון ב-13:30, וביום האחרון יש זמן עד 16:00. בהשוואה לחלופה עם חזרה באוטובוס (candidate_006, ב-7,320 ₪, עד 08:00 בלבד), התוספת של 800 ₪ מוסיפה 8 שעות ביום האחרון. טיסת בוקר בהלוך יחד עם אותה חזרה (candidate_016) הייתה מקדימה את ההתחלה ל-08:55, אבל עולה עוד 800 ₪. החסרונות: הנסיעה באוטובוס בהלוך ארוכה, הקבוצה מתפצלת בין שני מלונות, ואף אחד לא לן ב\"הטיילת\" שבמרכז הבילוי, ולכן את חיי הלילה שאיתי רוצה כדאי לשלב בתכנון הפעילויות. לא נדרשים מסמכים בתשלום לפי ההצעה.",
+  "candidate": {
+    "proposal": {
+      "destination": "ETH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-ETH-B1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-15",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-ETH-1",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            }
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "documents": []
+    },
+    "base_total": 8120.0,
+    "base_per_traveler": {
+      "noa": 2200.0,
+      "dana": 2200.0,
+      "itai": 1400.0,
+      "ran": 1160.0,
+      "yael": 1160.0
+    },
+    "remaining_group_budget": 9380.0,
+    "remaining_personal_budget": {
+      "ran": 2040.0
+    },
+    "noa_quiet_hotel": true,
+    "arrival_ready": "13:30",
+    "departure_deadline": "16:00",
+    "candidate_id": "candidate_014"
+  },
+  "diagnostics": {
+    "ETH": {
+      "minimum_base_cost": 6240.0,
+      "valid_configurations": 8748
+    },
+    "ATH": {
+      "reason": "Passport validity",
+      "travelers": [
+        "yael"
+      ],
+      "required_until": "2027-06-15"
+    },
+    "LON": {
+      "minimum_base_cost": 21305.0,
+      "valid_configurations": 0
+    }
+  },
+  "usage": {
+    "model": "claude-sonnet-5-6",
+    "input_tokens": 13947,
+    "output_tokens": 1349
+  }
+}
