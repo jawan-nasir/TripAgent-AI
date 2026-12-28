@@ -1,13 +1,29 @@
-# שלב 3: בונים כל סוכן בנפרד
+# Stage 3 — Specialist Agents
 
-בונים תיקייה לכל סוכן: `stage3-agents/<שם-הסוכן>/`, ובה שלושה קבצים:
+Four independently implemented and tested specialists
+form the TripAgent AI planning team.
 
-- `agent.md`: ההגדרה של הסוכן (תפקיד, קלט, פלט, כלים, מה אסור לו, וטו, והפרומפט).
-- `test_input.json`: קלט שנתתם לסוכן הזה לבד, עם מזהים מחבילת הנתונים.
-- `test_output.json`: מה הסוכן החזיר על הקלט הזה.
+| Agent | Responsibility | Veto authority |
+|---|---|---|
+| Logistics | Destination, transportation and accommodation | No valid logistics configuration |
+| Itinerary | Personalized daily activity schedules | Proposal only |
+| Budget | Group and individual budget calculation | Financial violations |
+| Compliance | Independent constraint validation | Hard constraint violations |
 
-## מה בתיקייה `_example-agent/`
+## Agent files
 
-זו **דוגמה לפורמט בלבד**: "סוכן מזג אוויר" שהמצאנו, ולא חלק מהפתרון המצופה. היא מכילה את שלושת הקבצים שלמעלה, כך שאפשר לראות איך נראה כל אחד.
+Each specialist directory contains:
 
-איך משתמשים בה: מעתיקים את התיקייה, משנים את שמה לשם הסוכן שלכם, מחליפים את התוכן, ומוחקים את `_example-agent/` לפני ההגשה. אם משאירים אותה, זה בסדר: תיקיות שמתחילות ב-`_` לא נספרות כסוכנים.
+- `agent.md` — role, instructions and guardrails.
+- `test_input.json` — independent test input.
+- `test_output.json` — actual execution result.
+
+## Independent test results
+
+- Logistics: Generated a valid logistics proposal.
+- Itinerary: Generated a five-day personalized schedule.
+- Budget: Correctly rejected a personal budget violation.
+- Compliance: Correctly rejected an accessibility violation.
+
+All four specialist agents are integrated into the
+central LangGraph orchestration workflow.

@@ -1,2 +1,18 @@
-שלב 4: מכניסים כאן `travel-agent.md` (סוכן הנסיעות), `flow.md` או `flow.png` (תרשים זרימה) ו-`rules.md` (עצירה, פסילה ופנייה לאדם). בכל קובץ יש תבנית.
-הסוכנים לא מדברים זה עם זה: כל ההודעות עוברות דרך סוכן הנסיעות, וכל הודעה מופיעה ביומן הריצה (`trace`).
+# Stage 4 — Travel Agent Orchestration
+
+The central orchestrator coordinates four specialist
+agents using LangGraph.
+
+## Documentation
+
+- [Travel Agent](travel-agent.md) — role and instructions.
+- [Workflow diagram](flow.md) — agent communication
+  and decision flow.
+- [Execution rules](rules.md) — revision limits,
+  veto authority and human escalation.
+
+## Results
+
+All four scenarios passed the official validation tool.
+Three scenarios were feasible, while s4 required
+two validated conditional alternatives and human approval.

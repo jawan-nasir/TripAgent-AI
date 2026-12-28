@@ -1,0 +1,93 @@
+{
+  "scenario_id": "s2",
+  "candidate": {
+    "proposal": {
+      "destination": "ETH",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ],
+      "transport": [
+        {
+          "transport_id": "T-ETH-B1",
+          "date": "2027-03-11",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "transport_id": "T-ETH-R2",
+          "date": "2027-03-15",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ],
+      "lodging": [
+        {
+          "hotel_id": "H-ETH-1",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "noa",
+                "dana"
+              ]
+            }
+          ]
+        },
+        {
+          "hotel_id": "H-ETH-3",
+          "check_in": "2027-03-11",
+          "check_out": "2027-03-15",
+          "rooms": [
+            {
+              "room_type": "single",
+              "traveler_ids": [
+                "itai"
+              ]
+            },
+            {
+              "room_type": "double",
+              "traveler_ids": [
+                "ran",
+                "yael"
+              ]
+            }
+          ]
+        }
+      ],
+      "documents": []
+    },
+    "base_total": 8120.0,
+    "base_per_traveler": {
+      "noa": 2200.0,
+      "dana": 2200.0,
+      "itai": 1400.0,
+      "ran": 1160.0,
+      "yael": 1160.0
+    },
+    "remaining_group_budget": 9380.0,
+    "remaining_personal_budget": {
+      "ran": 2040.0
+    },
+    "noa_quiet_hotel": true,
+    "arrival_ready": "13:30",
+    "departure_deadline": "16:00",
+    "candidate_id": "candidate_014"
+  },
+  "relaxes": []
+}
