@@ -1,79 +1,90 @@
-# The Trip Quest: מתחילים כאן
 
-ברוכים הבאים. הריפו הזה מכיל הכול מה שצריך כדי לבנות ולהגיש את האתגר. כדי לא ללכת לאיבוד, הנה הדרך בקצרה.
+# TripAgent AI
 
-## איפה מתחילים? (5 צעדים)
+Developed by Jawan Nasir for Place-IL Quest Academy — Quest 2.
 
-1. **קוראים את התרחיש.** פותחים את `instructions_and_data/scenarios/s1.json` (ההסבר בתוך `instructions_and_data/scenarios/README.md`) ומבינים מי המטיילים, מה התקציב ומה התאריכים.
-2. **מציצים בעולם הנסיעות.** פותחים את `instructions_and_data/data/` (הסבר בתוך `instructions_and_data/data/README.md`). זה כל מה שמותר לסוכנים שלכם להשתמש בו.
-3. **רואים איך נראה פלט תקין.** פותחים את `instructions_and_data/output-format/example_trip_plan.json`. זו תוכנית מלאה לתרחיש דוגמה (לא אחד מארבעת התרחישים), כדי שתבינו איזה קובץ צריך להחזיר.
-4. **בונים לפי ארבעת השלבים** (מפורט למטה), ושומרים את העבודה בתיקיות `your_solution/stage1` עד `stage4`.
-5. **מריצים את הצוות על ארבעת התרחישים, ובודקים.** התוצרים נכנסים ל-`your_solution/outputs/`, ומריצים `python3 instructions_and_data/selfValidationTool/validate.py` לפני ההגשה.
+TripAgent AI is a multi-agent travel planning system that generates
+personalized, constraint-aware travel plans using five collaborating agents.
 
-> לא צריך להבין כל קובץ כדי להתחיל. מספיק לקרוא את `instructions_and_data/scenarios/s1.json`, את `instructions_and_data/output-format/README.md` ולהתחיל לשחק עם סוכן אחד.
+## Technologies
 
-## מה יש בכל תיקייה
+Python, Claude, LangGraph, Pydantic, FastAPI, React and Vite.
 
-כל מה שאנחנו נותנים נמצא ב-`instructions_and_data/`. כל מה שאתם כותבים נמצא ב-`your_solution/`.
+## Features
 
-| תיקייה | מה זה | מי כותב בה |
-|---|---|---|
-| `instructions_and_data/scenarios/` | ארבעת התרחישים: מי המטיילים, התקציב והתאריכים. זה הקלט של הצוות שלכם | אנחנו (רק קוראים) |
-| `instructions_and_data/data/` | עולם הנסיעות: טיסות, מלונות, פעילויות וחוקים. המקור היחיד לעובדות | אנחנו (רק קוראים) |
-| `instructions_and_data/output-format/` | איך נראה הקובץ שהצוות שלכם מחזיר, ודוגמה אחת מלאה | אנחנו (רק קוראים) |
-| `instructions_and_data/selfValidationTool/validate.py` | בודק עצמי: בודק את התוצרים שלכם לפני ההגשה | אנחנו (מריצים) |
-| `your_solution/stage1-single-agent/` | שלב 1: הסוכן היחיד ויומן הכשלים | אתם |
-| `your_solution/stage2-team-design/` | שלב 2: תכנון הצוות | אתם |
-| `your_solution/stage3-agents/` | שלב 3: הגדרה ובדיקה לכל סוכן | אתם |
-| `your_solution/stage4-travel-agent/` | שלב 4: סוכן הנסיעות | אתם |
-| `your_solution/outputs/` | התוצרים של ההרצות: תוכנית ויומן ריצה לכל תרחיש | אתם (או הצוות שלכם) |
-| `your_solution/yourProjectCode/` | כל תיקיית הפרויקט שכתבתם, בלי מפתחות | אתם |
+- Multi-agent collaboration and conflict resolution
+- Personalized travel itineraries
+- Deterministic budget and compliance validation
+- Explainable planning decisions and execution traces
+- Human-in-the-loop escalation and conditional decisions
+- Interactive dashboard with live agent execution
 
-## ארבעת השלבים: מה מכניסים לאן
+## Architecture
 
-| שלב | מה עושים | מה מגישים בתיקייה |
-|---|---|---|
-| 1. סוכן אחד | סוכן יחיד מקבל תרחיש ומחזיר תוכנית. מריצים על שניים מהתרחישים המוצגים בהמשך, "סוף שבוע עמוס" (`s2`) ו"האותיות הקטנות" (`s3`), ורואים איפה הוא נשבר | `prompt.md`, `failure-log.md` (לפחות 3 כשלים עם ציטוט מהפלט) |
-| 2. תכנון צוות | מחליטים כמה סוכנים ומה התפקיד של כל אחד | דיאגרמה ו-`roles.md` |
-| 3. בניית סוכנים | בונים כל סוכן ובודקים אותו לבד | תיקייה לכל סוכן: `agent.md`, `test_input.json`, `test_output.json` |
-| 4. סוכן הנסיעות | הסוכן הראשי שמנהל את הצוות, והרצה על ארבעת התרחישים | `travel-agent.md`, תרשים זרימה, `rules.md`. והתוצרים ב-`your_solution/outputs/` |
-
-בכל תיקייה של שלב יש `README.md` קצר עם הרשימה המדויקת.
-
-## מה מגישים בסוף
-
-את התיקיות `your_solution/stage1` עד `stage4`, `your_solution/outputs/` ו-`your_solution/yourProjectCode/`, ובנוסף README ראשי משלכם (מחליפים בו את הקובץ הזה) עם כמה שורות: מה בניתם, באיזה כלי ואיך מריצים. את הקישור לריפו שולחים בטופס ההגשה.
-
-## הבודק העצמי
-
-```bash
-python3 instructions_and_data/selfValidationTool/validate.py
+```mermaid
+flowchart TD
+    U[User / Scenario] --> T[Travel Agent]
+    T <--> L[Logistics Agent]
+    T <--> I[Itinerary Agent]
+    T <--> B[Budget Agent]
+    T <--> C[Compliance Agent]
+    T --> D{Constraints satisfied?}
+    D -->|Yes| P[Validated Trip Plan]
+    D -->|No feasible logistics| H[Human Decision]
+    H --> A[Conditional Alternatives]
+    D -->|Revision needed| T
 ```
 
-אחרי שיש קבצים ב-`your_solution/outputs/`, הוא אומר מה עבר ומה נכשל, בעברית ועם הסבר. הוא בודק עובדות (תקציב, דרכונים, מדרגות, שעות פתיחה, מזהים שלא קיימים ועוד), ולא איכות של פרומפטים או נימוקים. הוא גם לא אומר אם תרחיש ניתן לפתרון. את זה הצוות שלכם צריך להבין.
-
-## git בקצרה
+## How to Run
 
 ```bash
-git clone https://github.com/liraz-place-il/QuestAcademy-Agents.git
-cd QuestAcademy-Agents
-# עובדים, ואז:
-git add .
-git commit -m "מה עשיתי"
-git push
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r your_solution/yourProjectCode/requirements.txt
+cp -n your_solution/yourProjectCode/.env.example your_solution/yourProjectCode/.env
 ```
 
-הריפו שלכם חייב להיות ציבורי (Public), ולכן אסור להעלות מפתחות API או פרטים אישיים. קובץ `.env` נשאר מקומי. מעלים רק `.env.example` עם שמות המפתחות, בלי הערכים.
-אפשר לעשות commit גם אחרי תאריך הסגירה. נבדוק את הגרסה האחרונה, ואם היא אחרי הסגירה זה יצוין בפידבק.
+Configure `ANTHROPIC_API_KEY` in the local `.env` file.
 
-## תוכן ה-README שלכם
+Run the multi-agent system:
 
-כשמחליפים את הקובץ הזה, שימו: מה בניתם, באיזה כלי ומודל, ואיך מריצים (3 עד 5 שורות).
+```bash
+python your_solution/yourProjectCode/main.py all
+```
 
----
+Live agent execution consumes API credits and may generate different
+plans from the saved submission results.
 
-## זכויות יוצרים
+For the interactive web application, see the
+[complete setup instructions](your_solution/yourProjectCode/README.md).
 
-כל החומרים בריפו זה הם קניינה של **Place IL**. אסור להעתיק או לעשות בהם שימוש מחוץ לאתגר ללא אישור מראש ובכתב מ-Place IL.
+## Validation Results
 
-© Place IL
+| Scenario | Status | Cost |
+|---|---|---:|
+| s1 | Feasible | 18,590 ILS |
+| s2 | Feasible | 14,545 ILS |
+| s3 | Feasible | 15,505 ILS |
+| s4 | Infeasible | Two validated conditional alternatives |
+
+All four scenarios passed the official validation tool.
+
+```bash
+python instructions_and_data/selfValidationTool/validate.py
+```
+
+## Project Structure
+
+- [Stage 1 — Single Agent](your_solution/stage1-single-agent/)
+- [Stage 2 — Team Design](your_solution/stage2-team-design/)
+- [Stage 3 — Specialist Agents](your_solution/stage3-agents/)
+- [Stage 4 — Travel Agent](your_solution/stage4-travel-agent/)
+- [Validated Outputs](your_solution/outputs/)
+- [Project Implementation](your_solution/yourProjectCode/)
+
+## Acknowledgments
+
+The original assignment instructions and fictional travel dataset
+were provided by Place-IL.
+
+© Place IL — Original assignment materials.
