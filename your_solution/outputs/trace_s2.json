@@ -1,0 +1,79 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "[strict] Received scenario. Requesting logistics proposal.",
+    "round": 1
+  },
+  {
+    "step": 2,
+    "agent": "logistics",
+    "action": "propose",
+    "summary": "[strict] בחרתי ביעד ETH (אילת): אוטובוס הלוך ב-11.3 וטיסת ערב חזור ב-15.3.\n\n• תקציב: העלות הבסיסית היא 8,120 ₪, ונשארים 9,380 ₪ מתקציב הקבוצה לפעילויות. לרן העלות היא 1,160 ₪, ונשארים לו 2,040 ₪ מתוך 3,200 ₪.\n• לינה: נועה ודנה בחדר זוגי במלון \"ים סוף\", שהוא שקט ובלי מדרגות, כך שהוא מתאים גם לרצון של נועה וגם למגבלה של דנה. איתי ביחיד, ורן ויעל בזוגי, באכסניית \"הר\" הזולה.\n• זמן לפעילויות: מוכנים לפעילות ביום הראשון מ-13:30, וביום האחרון צריך לצאת רק ב-16:00.\n• מסמכים: החבילה לא כוללת מסמכים נדרשים.\n\nפשרות שכדאי להכיר:\n• העלות האישית של נועה ודנה היא 2,200 ₪ לכל אחת, גבוהה משל האחרים.\n• אכסניית \"הר\" אינה מוגדרת שקטה, יש בה 24 מדרגות ואין מעלית. איתי, שרוצה חיי לילה, לא לן במרכז הבילוי.\n• candidate_006 זול ב-800 ₪, אבל מחייב לצאת ביום האחרון כבר ב-08:00.\n• candidate_016 מאפשר להיות מוכנים כבר ב-08:55 ביום הראשון, אבל יקר ב-800 ₪ ומשאיר לרן 1,880 ₪.",
+    "round": 1
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "[strict] Logistics proposal received. Requesting schedule.",
+    "round": 1
+  },
+  {
+    "step": 4,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "[strict] itinerary returned propose.",
+    "round": 1
+  },
+  {
+    "step": 5,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "[strict] Schedule received. Requesting financial review.",
+    "round": 1
+  },
+  {
+    "step": 6,
+    "agent": "budget",
+    "action": "approve",
+    "summary": "[strict] התוכנית עומדת בתקציב: העלות הכוללת היא 14,545 ₪ מתוך תקציב קבוצתי של 17,500 ₪, ונשארים 2,955 ₪. רן נמצא בתוך התקרה האישית שלו, עם עלות של 2,365 ₪ מתוך 3,200 ₪ ויתרה של 835 ₪. לא נמצאו חריגות או חסמים, ולא נדרשת הקלה במגבלת התקציב. פירוט לפי קטגוריה: פעילויות 6,425 ₪, לינה 6,120 ₪, תחבורה 2,000 ₪, ומסמכים ותחבורה מקומית 0 ₪. העלות לאדם: נועה ודנה 3,565 ₪ כל אחת, איתי 2,685 ₪, ורן ויעל 2,365 ₪ כל אחד.",
+    "round": 1
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "summary": "[strict] Budget approved. Requesting compliance review.",
+    "round": 1
+  },
+  {
+    "step": 8,
+    "agent": "compliance",
+    "action": "veto",
+    "summary": "[strict] Execution failed: AgentExecutionError: compliance validation failed:\n[\n  {\n    \"field\": [],\n    \"type\": \"json_invalid\",\n    \"message\": \"Invalid JSON: EOF while parsing a string at line 1 column 1509\"\n  }\n]",
+    "round": 1
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "action": "revise",
+    "summary": "[strict] Requested correction from compliance.",
+    "round": 2
+  },
+  {
+    "step": 10,
+    "agent": "compliance",
+    "action": "approve",
+    "summary": "[strict] התוכנית לאילת (11–15 במרץ 2027) עומדת בכל אילוצי החובה, בהתאם לדוח האימות שעבר ללא כשלים או אזהרות. לא הוקלו אילוצים. התחבורה זמינה בתאריכים שנבחרו ואין נסיעה בשבת. ביעד פנים-ארצי לא נדרשים דרכון או מסמכי כניסה, ולכן תוקף הדרכון של יעל אינו רלוונטי כאן. כל חמשת המטיילים משובצים לחדרים. מגבלת המדרגות של דנה נשמרת, ובכל הארוחות של איתי נבחרה מסעדה צמחונית. הפעילויות בשעות הפתיחה וללא חפיפות אצל אף מטייל. העלות היא 14,545 ₪ מתוך 17,500 ₪, ולרן 2,365 ₪ מתוך 3,200 ₪. ההעדפות לטבע, לשקט ולחיי לילה מקבלות מענה. הנקודות לשיפור הן העדפות רכות: יום ראשון עמוס (08:00–21:00), לאיתי מנוחה קצרה בין הבילוי במוצאי שבת לטיול הג'יפים, והקבוצה מפוצלת בין שני מקומות לינה.",
+    "round": 2
+  },
+  {
+    "step": 11,
+    "agent": "travel_agent",
+    "action": "approve",
+    "summary": "[strict] All mandatory constraints passed.",
+    "round": 2
+  }
+]

@@ -315,7 +315,7 @@ def run_budget(
             "budget",
             payload,
             ReviewAdvice,
-            max_tokens=3500,
+            max_tokens=6000,
         )
 
     return {

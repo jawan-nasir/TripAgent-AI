@@ -58,7 +58,7 @@ def run_logistics(
         agent_name="logistics",
         payload=payload,
         output_model=LogisticsChoice,
-        max_tokens=4000
+        max_tokens=6000
     )
 
     selected = next(
