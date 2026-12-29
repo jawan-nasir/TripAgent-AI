@@ -10,6 +10,12 @@ personalized, constraint-aware travel plans using five collaborating agents.
 
 Python, Claude, LangGraph, Pydantic, FastAPI, React and Vite.
 
+## Demo Video
+
+[▶ Watch the TripAgent AI Demo](https://github.com/jawan-nasir/TripAgent-AI/releases)
+
+An 81-second demonstration showcasing multi-agent collaboration, deterministic validation, conflict resolution, and human-in-the-loop decision-making.
+
 ## Features
 
 - Multi-agent collaboration and conflict resolution
